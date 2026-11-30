@@ -7,10 +7,10 @@ import { useVoice, tone } from "@/hooks/useVoice";
 import { EMPTY_CARD, FIELDS, displayValue, fieldAsk, fieldLabel, missingRequired, readBack, type FieldKey, type FieldState, type VisitCard } from "@/lib/card";
 import { applyUpdate, extractRules } from "@/lib/extract";
 import { answerForField, findMother, parseIntent, spokenCount } from "@/lib/intents";
-import { checkDangerSigns, referralSentence, signName, type DangerSign } from "@/lib/rules";
+import { checkDangerSigns, referralSentence, signFieldKeys, signName, type DangerSign } from "@/lib/rules";
 import { ASHA } from "@/lib/seed";
 import { INCENTIVE_RS, claimState, fmtDate, motherName, nextVisit, scheduleFor, slots, villageName, type Newborn, type Slot } from "@/lib/schedule";
-import { DEMO_SCRIPTS, LANGS, LANG_BY_CODE, allVisitsDone, babyOf, breathOk, claimLine as claimLineText, claimSummary, claimsSent, confirmStart, say as sayText } from "@/lib/lang";
+import { DEMO_SCRIPTS, LANGS, LANG_BY_CODE, anmSummary, briefing, allVisitsDone, babyOf, breathOk, claimLine as claimLineText, claimSummary, claimsSent, confirmStart, say as sayText } from "@/lib/lang";
 import { addVisit, loadNewborns, markSynced, pendingCount, resetSample, saveNewborns } from "@/lib/store";
 import { LogoMark } from "@/components/Logo";
 import { HbncCard } from "./HbncCard";
@@ -162,7 +162,7 @@ export default function AshaApp() {
 
   /** Wait for an answer: voice, typed text, a quick-reply tap, or the demo script. */
   const hear = useCallback(
-    async (run: number, replies: string[] = []): Promise<string> => {
+    async (run: number, replies: string[] = [], silenceMs?: number): Promise<string> => {
       if (runRef.current !== run) return "";
       setQuickReplies(replies);
       setHeard("");
@@ -183,7 +183,7 @@ export default function AshaApp() {
       } else if (voice.canListen) {
         let tries = 0;
         while (runRef.current === run && tries < 2) {
-          const res = await Promise.race([voice.listen(), typedP.then((s) => ({ text: s, via: "typed" as const, error: undefined }))]);
+          const res = await Promise.race([voice.listen({ silenceMs }), typedP.then((s) => ({ text: s, via: "typed" as const, error: undefined }))]);
           if (res.via === "typed") {
             voice.cancel();
             text = res.text;
@@ -296,6 +296,31 @@ export default function AshaApp() {
       }
     },
     [say, hear, setCard, markStates, addLog, voice],
+  );
+
+  /** Numbers and danger findings one by one; the normal fields together in one sentence. */
+  const readSmart = useCallback(
+    async (keys: FieldKey[], run: number) => {
+      setPhase("readback");
+      const danger = new Set(signFieldKeys(checkDangerSigns(cardRef.current)));
+      const NUM: FieldKey[] = ["tempC", "breaths", "weightG"];
+      const solo = keys.filter((k) => NUM.includes(k) || danger.has(k));
+      const rest = keys.filter((k) => !solo.includes(k));
+      const restLine = rest.length ? `${sayText("rest", L())}: ${rest.map((k) => `${fieldLabel(k, L())} ${displayValue(k, cardRef.current, L())}`).join(L() === "ur" ? "، " : ", ")}${L() === "en" || L() === "mr" ? "." : L() === "ur" ? "۔" : "।"}` : "";
+      voice.prefetch([...solo.map((k) => readBack(k, cardRef.current, L())), restLine, sayText("confirmAll", L())].filter(Boolean));
+      for (const k of solo) {
+        if (runRef.current !== run) return;
+        setActive(k);
+        await say(readBack(k, cardRef.current, L()), run);
+      }
+      if (rest.length && runRef.current === run) {
+        setActive(rest[0]);
+        await say(restLine, run);
+      }
+      setActive(null);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [say],
   );
 
   const readAll = useCallback(
@@ -447,7 +472,7 @@ export default function AshaApp() {
           continue;
         }
         if (intent.type === "repeat") {
-          await readAll(keys, run);
+          await readSmart(keys, run);
           continue;
         }
         if (intent.type === "breathTimer") {
@@ -458,7 +483,7 @@ export default function AshaApp() {
       }
       return runRef.current === run;
     },
-    [say, hear, readAll, setCard, markStates, addLog, breathTimer],
+    [say, hear, readAll, readSmart, setCard, markStates, addLog, breathTimer],
   );
 
   const narrate = useCallback(
@@ -467,7 +492,7 @@ export default function AshaApp() {
       await say(sayText("narrateStart", L()), run);
       let keys: FieldKey[] = [];
       for (let i = 0; i < 4 && runRef.current === run; i++) {
-        const text = await hear(run, [sayText("countBreaths", L())]);
+        const text = await hear(run, [sayText("countBreaths", L())], 3600);
         if (!text) continue;
         const intent = parseIntent(text);
         if (intent.type === "breathTimer") {
@@ -484,11 +509,11 @@ export default function AshaApp() {
       if (runRef.current !== run) return;
       if (cardRef.current.breaths !== null && !keys.includes("breaths")) keys = ["breaths", ...keys];
       const order = FIELDS.map((f) => f.key).filter((k) => keys.includes(k));
-      await readAll(order, run);
+      await readSmart(order, run);
       const ok = await confirmLoop(order, run);
       if (ok) await askMissing(run);
     },
-    [say, hear, breathTimer, processNarration, readAll, confirmLoop, askMissing],
+    [say, hear, breathTimer, processNarration, readSmart, confirmLoop, askMissing],
   );
 
   const beginVisit = useCallback(
@@ -666,6 +691,7 @@ export default function AshaApp() {
             {tab === "today" && (
               <TodayView
                 lang={lang}
+                onBriefing={() => voice.speak(briefing(groups.dueNow.length, groups.dueNow.filter((g) => g.next?.status === "overdue").length, claims.ready.length, claims.readyRs, lang))}
                 groups={groups}
                 onStart={startFor}
                 onReset={async () => {
@@ -734,7 +760,24 @@ export default function AshaApp() {
                   </div>
                 )}
 
-                {signs && phase === "result" && <ResultPanel signs={signs} lang={lang} saved={savedNote} />}
+                {signs && phase === "result" && current && (
+                  <ResultPanel
+                    signs={signs}
+                    lang={lang}
+                    saved={savedNote}
+                    shareText={anmSummary(
+                      {
+                        baby: babyOf(motherName(current.nb, lang), lang),
+                        place: `${villageName(current.nb, lang)} · ${dayLabel(current.slot.day, lang)} · ${nthVisit(current.slot.index, lang)}`,
+                        refer: signs.some((x) => x.severity === "refer"),
+                        signs: signs.filter((x) => x.severity === "refer").map((x) => signName(x, lang)).join(", "),
+                        findings: FIELDS.filter((f) => card[f.key] !== null).map((f) => `${fieldLabel(f.key, lang)}: ${displayValue(f.key, card, lang)}`).join(" · "),
+                        time: new Date().toLocaleString(lang === "en" ? "en-IN" : `${lang}-IN`, { dateStyle: "medium", timeStyle: "short" }),
+                      },
+                      lang,
+                    )}
+                  />
+                )}
 
                 {current && (phase !== "idle" || Object.keys(states).length > 0) && (
                   <div ref={cardWrapRef} className="scroll-mt-2">
@@ -881,11 +924,13 @@ const KIND_STYLE: Record<LogKind, string> = {
 
 function TodayView({
   lang,
+  onBriefing,
   groups,
   onStart,
   onReset,
 }: {
   lang: Lang;
+  onBriefing: () => void;
   groups: { dueNow: { nb: Newborn; next: Slot | null }[]; later: { nb: Newborn; all: Slot[] }[] };
   onStart: (nb: Newborn) => void;
   onReset: () => void;
@@ -897,6 +942,9 @@ function TodayView({
         <h1 className="display mt-1.5 text-[30px]">
           {visitsDueNow(groups.dueNow.length, lang)}
         </h1>
+        <button onClick={onBriefing} className="mt-3 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-[14px] font-semibold text-white hover:bg-navy-2">
+          🔊 {t("hearBriefing", lang)}
+        </button>
       </div>
       <ul className="space-y-2">
         {groups.dueNow.map(({ nb, next }) => {
@@ -942,15 +990,19 @@ function TodayView({
   );
 }
 
-function ResultPanel({ signs, lang, saved }: { signs: DangerSign[]; lang: Lang; saved: string }) {
+function ResultPanel({ signs, lang, saved, shareText }: { signs: DangerSign[]; lang: Lang; saved: string; shareText: string }) {
+  const wa = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   const refer = signs.filter((s) => s.severity === "refer");
   if (refer.length === 0) {
     return (
       <div className="rise rounded-[var(--radius-card)] bg-ok p-5 text-white">
         <p className="eyebrow text-white/70">{t("allClear", lang)}</p>
         <p className="display mt-2 text-[28px]">{t("allWell", lang)}</p>
-        {signs.length > 0 && <p className="mt-2 text-[13.5px] text-white/85">Advice: {signs.map((s) => s.en).join(", ")}</p>}
+        {signs.length > 0 && <p className="mt-2 text-[13.5px] text-white/85">{t("advice", lang)}: {signs.map((s) => signName(s, lang)).join(", ")}</p>}
         <SavedChip saved={saved} lang={lang} light />
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 ml-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-ok">
+          <WaIcon /> {t("shareAnm", lang)}
+        </a>
       </div>
     );
   }
@@ -979,6 +1031,9 @@ function ResultPanel({ signs, lang, saved }: { signs: DangerSign[]; lang: Lang; 
           <PhoneIcon className="h-4 w-4" /> {t("call108", lang)}
         </a>
       </div>
+      <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border-t border-white/20 bg-[#1f7a4d] py-3 text-[14px] font-semibold text-white hover:bg-[#19663f]">
+        <WaIcon /> {t("shareAnm", lang)}
+      </a>
       <div className="bg-[#9e271f] px-5 py-3">
         <p className="text-[12px] text-white/80">
           {t("referralSlip", lang)} · {new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {refer.map((s) => s.detail).join(" · ")}
@@ -1094,4 +1149,12 @@ function ClaimsView({
 
 function order(s: string) {
   return { ready: 0, "at-risk": 1, "in-progress": 2, submitted: 3, paid: 4 }[s] ?? 5;
+}
+
+function WaIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  );
 }

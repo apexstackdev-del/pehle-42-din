@@ -59,6 +59,7 @@ export const SAY = {
   dontKnow: { hi: "पता नहीं", en: "don’t know", ur: "پتا نہیں", bn: "জানি না", mr: "माहीत नाही" },
   countBreaths: { hi: "साँस गिनो", en: "count breaths", ur: "سانس گنو", bn: "শ্বাস গোনো", mr: "श्वास मोजा" },
   repeat: { hi: "दोबारा", en: "repeat", ur: "دوبارہ", bn: "আবার", mr: "पुन्हा" },
+  rest: { hi: "बाकी", en: "Also", ur: "باقی", bn: "বাকি", mr: "बाकी" },
 } satisfies Record<string, Msg>;
 
 export type SayKey = keyof typeof SAY;
@@ -325,3 +326,28 @@ export const DEMO_SCRIPTS: Record<Lang, string[]> = {
     "हो",
   ],
 };
+
+/** Spoken morning briefing for the Today screen. */
+export function briefing(due: number, overdue: number, ready: number, rs: number, lang: Lang) {
+  return {
+    hi: `नमस्ते। आज ${due} विज़िट करने हैं${overdue ? `, जिनमें ${overdue} छूट चुके हैं, उन्हें पहले कीजिए` : ""}। ${ready} बच्चों के ${rs} रुपये के क्लेम तैयार हैं।`,
+    en: `Good morning. You have ${due} visits today${overdue ? `, ${overdue} of them overdue, so do those first` : ""}. Claims worth ${rs} rupees are ready for ${ready} babies.`,
+    ur: `السلام علیکم۔ آج ${due} وزٹ کرنے ہیں${overdue ? `، جن میں ${overdue} چھوٹ چکے ہیں، انہیں پہلے کیجیے` : ""}۔ ${ready} بچوں کے ${rs} روپے کے کلیم تیار ہیں۔`,
+    bn: `নমস্কার। আজ ${due}টি ভিজিট আছে${overdue ? `, তার মধ্যে ${overdue}টি বাদ পড়েছে, সেগুলো আগে করুন` : ""}। ${ready}টি বাচ্চার ${rs} টাকার ক্লেম তৈরি।`,
+    mr: `नमस्कार. आज ${due} भेटी करायच्या आहेत${overdue ? `, त्यापैकी ${overdue} चुकल्या आहेत, त्या आधी करा` : ""}. ${ready} बाळांचे ${rs} रुपयांचे क्लेम तयार आहेत.`,
+  }[lang];
+}
+
+/** Text shared with the ANM on WhatsApp after a visit. */
+export function anmSummary(o: { baby: string; place: string; refer: boolean; signs: string; findings: string; time: string }, lang: Lang) {
+  const head = {
+    hi: o.refer ? "🔴 रेफ़रल · पहले 42 दिन" : "🟢 विज़िट पूरा · पहले 42 दिन",
+    en: o.refer ? "🔴 Referral · Pehle 42 Din" : "🟢 Visit done · Pehle 42 Din",
+    ur: o.refer ? "🔴 ریفرل · پہلے 42 دن" : "🟢 وزٹ مکمل · پہلے 42 دن",
+    bn: o.refer ? "🔴 রেফারেল · প্রথম 42 দিন" : "🟢 ভিজিট সম্পূর্ণ · প্রথম 42 দিন",
+    mr: o.refer ? "🔴 रेफरल · पहिले 42 दिवस" : "🟢 भेट पूर्ण · पहिले 42 दिवस",
+  }[lang];
+  const signLabel = { hi: "ख़तरे के लक्षण", en: "Danger signs", ur: "خطرے کی علامات", bn: "বিপদের লক্ষণ", mr: "धोक्याची लक्षणे" }[lang];
+  const rule = { hi: "नियम: HBNC दिशानिर्देश, MoHFW (2011, संशोधित 2014)", en: "Rule: HBNC guidelines, MoHFW (2011, rev. 2014)", ur: "قاعدہ: HBNC رہنما اصول، MoHFW (2011، ترمیم 2014)", bn: "নিয়ম: HBNC নির্দেশিকা, MoHFW (2011, সংশোধিত 2014)", mr: "नियम: HBNC मार्गदर्शक तत्त्वे, MoHFW (2011, सुधारित 2014)" }[lang];
+  return [head, `${o.baby} · ${o.place}`, o.refer ? `${signLabel}: ${o.signs}` : "", o.findings, rule, o.time, "(sample data · prototype)"].filter(Boolean).join("\n");
+}

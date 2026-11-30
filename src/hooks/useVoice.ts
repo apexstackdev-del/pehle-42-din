@@ -108,7 +108,7 @@ export function useVoice() {
   const recorderSupported = typeof window !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
 
   /** Browser speech recognition (hi-IN), used with no key or when the API fails. */
-  const listenBrowser = useCallback((): Promise<ListenResult> => {
+  const listenBrowser = useCallback((silenceMs: number = SILENCE_MS): Promise<ListenResult> => {
     const Rec = getSR();
     if (!Rec) return Promise.resolve({ text: "", via: "none", error: "unsupported" });
     return new Promise((resolve) => {
@@ -139,7 +139,7 @@ export function useVoice() {
       const timer = setInterval(() => {
         const now = Date.now();
         setLevel(0.25 + Math.random() * 0.35 * (now - lastHeard < 600 ? 1 : 0.2));
-        if (finalText && now - lastHeard > SILENCE_MS) finish();
+        if (finalText && now - lastHeard > silenceMs) finish();
         else if (!finalText && now - started > NO_SPEECH_MS + 3000) finish();
         else if (now - started > MAX_MS) finish();
       }, 120);
@@ -178,7 +178,7 @@ export function useVoice() {
   }, []);
 
   /** Record with silence detection, then OpenAI transcription. */
-  const listenOpenAI = useCallback(async (): Promise<ListenResult | "fallback"> => {
+  const listenOpenAI = useCallback(async (silenceMs: number = SILENCE_MS): Promise<ListenResult | "fallback"> => {
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
@@ -243,7 +243,7 @@ export function useVoice() {
           lastLoud = now;
           if (speechMs > 150) speaking = true;
         }
-        if (speaking && now - lastLoud > SILENCE_MS) stop("ok");
+        if (speaking && now - lastLoud > silenceMs) stop("ok");
         else if (!speaking && now - t0 > NO_SPEECH_MS) stop("unclear");
         else if (now - t0 > MAX_MS) stop("ok");
       }, 50);
@@ -274,20 +274,20 @@ export function useVoice() {
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
   }, []);
 
-  const listen = useCallback(async (): Promise<ListenResult> => {
+  const listen = useCallback(async (opts?: { silenceMs?: number }): Promise<ListenResult> => {
     stopSpeaking();
     setInterim("");
     setState("listening");
     try {
       if (aiRef.current && recorderSupported) {
-        const r = await listenOpenAI();
+        const r = await listenOpenAI(opts?.silenceMs);
         if (r !== "fallback") return r;
         // API failed (no credit, network): switch to the browser for the rest of the session.
         aiRef.current = false;
         setAi(false);
         return { text: "", via: "openai", error: "failed" };
       }
-      return await listenBrowser();
+      return await listenBrowser(opts?.silenceMs);
     } finally {
       cancelRef.current = null;
       setState("idle");

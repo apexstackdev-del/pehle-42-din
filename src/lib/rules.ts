@@ -78,3 +78,26 @@ export function referralSentence(signs: DangerSign[], lang: Lang = "hi"): string
 export function signName(s: { id: string; en: string }, lang: Lang) {
   return SIGN_TEXT[s.id]?.[lang] ?? s.en;
 }
+
+/** Which card field each danger sign comes from. */
+export const SIGN_FIELD: Record<string, keyof VisitCard> = {
+  "fast-breathing": "breaths",
+  fever: "tempC",
+  hypothermia: "tempC",
+  feeding: "feeding",
+  lethargy: "activity",
+  convulsions: "convulsions",
+  "chest-indrawing": "chestIndrawing",
+  cord: "cord",
+  jaundice: "skin",
+  pustules: "skin",
+  "low-weight": "weightG",
+  "mother-bleeding": "motherBleeding",
+  "mother-fever": "motherFever",
+  "mother-discharge": "motherDischarge",
+  "mother-breast": "motherBreast",
+};
+
+export function signFieldKeys(signs: { id: string }[]): (keyof VisitCard)[] {
+  return [...new Set(signs.map((s) => SIGN_FIELD[s.id]).filter(Boolean))];
+}

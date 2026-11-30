@@ -68,6 +68,8 @@ const D = {
   instBirth: { hi: "अस्पताल में जन्म", en: "institutional birth", ur: "اسپتال میں پیدائش", bn: "হাসপাতালে জন্ম", mr: "रुग्णालयात जन्म" },
   demoNote: { hi: "डेमो में आशा के जवाब नकली हैं। बाकी सब असली चलता है।", en: "In the demo, the ASHA’s replies are simulated. Everything else runs for real.", ur: "ڈیمو میں آشا کے جواب فرضی ہیں۔ باقی سب اصلی چلتا ہے۔", bn: "ডেমোতে আশার উত্তর নকল। বাকি সব সত্যি চলে।", mr: "डेमोमध्ये आशाची उत्तरे नकली आहेत. बाकी सर्व खरे चालते." },
   resetSample: { hi: "नमूना डेटा रीसेट करें", en: "Reset sample data", ur: "نمونہ ڈیٹا ری سیٹ کریں", bn: "নমুনা ডেটা রিসেট করুন", mr: "नमुना डेटा रीसेट करा" },
+  shareAnm: { hi: "ANM को WhatsApp करें", en: "WhatsApp the ANM", ur: "اے این ایم کو واٹس ایپ", bn: "এএনএম-কে WhatsApp", mr: "एएनएमला WhatsApp" },
+  hearBriefing: { hi: "आज का हाल सुनें", en: "Hear today’s plan", ur: "آج کا حال سنیں", bn: "আজকের কাজ শুনুন", mr: "आजचे काम ऐका" },
   card3d: { hi: "3D कार्ड", en: "3D card", ur: "3D کارڈ", bn: "3D কার্ড", mr: "3D कार्ड" },
   flatCard: { hi: "सादा कार्ड", en: "Flat card", ur: "سادہ کارڈ", bn: "সাধারণ কার্ড", mr: "साधे कार्ड" },
 } satisfies Record<string, M>;
