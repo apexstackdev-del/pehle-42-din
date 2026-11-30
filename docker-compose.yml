@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: pehle-42-din
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. With no key the app runs fully on browser speech and rules.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_TRANSCRIBE_MODEL: ${OPENAI_TRANSCRIBE_MODEL:-gpt-4o-mini-transcribe}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-4o-mini-tts}
+      OPENAI_TTS_VOICE: ${OPENAI_TTS_VOICE:-coral}
+    restart: unless-stopped

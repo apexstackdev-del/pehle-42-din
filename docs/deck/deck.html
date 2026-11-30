@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Pehle 42 Din · Pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Yatra+One&family=Kalam:wght@400;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --paper:#f8eedb; --paper2:#f1e1c2; --ink:#2a1a12; --ink2:#4a3426; --mute:#7a6250; --line:#e5d0ad; --navy:#25275c; --saffron:#e0701c; --peach:#e8a317; --lav:#fbefc6; --danger:#be2f1d; --ok:#3f6b3a; }
+  body { font-family: Mukta, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); padding: 110px 140px; }
+  .slide:last-child { page-break-after: auto; }
+  .eyebrow { font-family: "Geist Mono", monospace; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  .display { font-family: "Yatra One", Mukta, serif; font-weight: 400; letter-spacing: 0; line-height: 1.12; }
+  .hand { font-family: Kalam, cursive; }
+  h1.display { font-size: 104px; }
+  h2.display { font-size: 76px; margin-top: 22px; }
+  .deva { font-family: "Yatra One", Mukta, serif; }
+  p.lead { font-size: 30px; line-height: 1.5; color: var(--ink2); }
+  .navy { background: var(--navy); color: #fff; }
+  .navy .eyebrow { color: rgba(255,255,255,.55); }
+  .navy p.lead { color: rgba(255,255,255,.78); }
+  .peach { color: var(--peach); }
+  .num { font-family: "Geist Mono", monospace; color: var(--saffron); font-size: 20px; }
+  .foot { position: absolute; left: 140px; right: 140px; bottom: 54px; display: flex; justify-content: space-between; font-size: 17px; color: var(--mute); }
+  .navy .foot { color: rgba(255,255,255,.45); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 34px 36px; }
+  .card h3 { font-size: 30px; font-weight: 600; margin-top: 8px; }
+  .card p { font-size: 23px; line-height: 1.5; color: var(--mute); margin-top: 10px; }
+  .phone { border-radius: 40px; overflow: hidden; box-shadow: 0 60px 120px -50px rgba(22,25,49,.55); border: 1px solid var(--line); background: #fff; }
+  .phone img { display: block; width: 100%; }
+  .stat { font-family: "Yatra One", serif; font-weight: 400; font-size: 60px; color: var(--peach); line-height: 1; }
+  .statl { font-size: 22px; color: rgba(255,255,255,.65); margin-top: 10px; }
+  .quote { font-family: Kalam, cursive; font-size: 29px; color: #c1590f; }
+  table { width: 100%; border-collapse: collapse; font-size: 23px; }
+  td, th { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 17px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 500; }
+  .pill { display: inline-block; font-size: 17px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide" style="padding:0">
+  <img src="assets/hero-scene.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,238,219,.97) 0%,rgba(248,238,219,.88) 48%,rgba(248,238,219,0) 78%)"></div>
+  <img src="assets/weave-strip.jpg" style="position:absolute;left:0;right:0;top:0;width:100%;height:84px;object-fit:cover;object-position:top" alt="" />
+  <div style="position:relative;padding:210px 140px 0">
+    <p class="eyebrow">India Runs on Voice · Theme: Healthcare access</p>
+    <h1 class="display" style="margin-top:34px">Pehle 42 Din</h1>
+    <p class="display" style="font-size:60px;margin-top:18px;color:var(--ink)">बस बोलिए, <span style="color:#c1590f">कार्ड अपने आप भरेगा।</span></p>
+    <p class="display" style="font-size:40px;margin-top:18px;color:var(--navy)">Every newborn visit, recorded by speaking.</p>
+    <p class="lead" style="margin-top:34px;max-width:900px;color:var(--ink2)">A voice-first tool for ASHA workers. She speaks the newborn home visit in her own language: Hindi, Urdu, Bengali, Marathi or English. The HBNC card fills itself, danger signs trigger referral, and the ₹250 she has earned is not lost to paperwork.</p>
+  </div>
+  <div class="foot"><span>Prototype · sample data · not an NHM service</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide navy">
+  <p class="eyebrow">The problem</p>
+  <div class="grid2" style="margin-top:28px">
+    <div><h2 class="display" style="font-size:80px;margin-top:0">दोनों हाथ बच्चे पर।</h2><p class="display" style="font-size:40px;color:rgba(255,255,255,.6);margin-top:8px">So the card is filled at night, from memory.</p><img src="assets/problem-night.jpg" style="width:100%;margin-top:30px;border-radius:22px;border:4px solid rgba(232,163,23,.7)" alt="" /></div>
+    <div>
+      <p class="lead" style="font-size:26px">On days 3, 7, 14, 21, 28 and 42 after birth (plus day 1 after a home birth), the ASHA checks the baby’s temperature, breathing, feeding, cord and skin, and the mother’s bleeding and fever. Counting breaths takes a full minute of watching the chest.</p>
+      <p class="lead" style="margin-top:20px;font-size:26px">Today’s workaround: a paper diary, typed into registers and apps later. Studies describe <b style="color:#fff">10+ registers</b>, paperwork taken home, entries rejected by portals, failed uploads and <b style="color:#fff">delayed or lost incentives</b>.</p>
+      <p class="lead" style="margin-top:20px;color:#fff">A breathing count remembered as 58 instead of 64 hides a pneumonia sign.</p>
+  <div style="margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 30px;border-top:1px solid rgba(255,255,255,.15);padding-top:26px">
+    <div><p class="stat">~10 लाख</p><p class="statl">ASHA workers in India</p></div>
+    <div><p class="stat">6–7</p><p class="statl">home visits per newborn in 42 days</p></div>
+    <div><p class="stat">₹250</p><p class="statl">per newborn, only when every visit is recorded</p></div>
+    <div><p class="stat">~1 crore</p><p class="statl">newborn visit cards a month (2+ crore births a year)</p></div>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: NHM HBNC guidelines (2011, rev. 2014); Health Policy and Planning (2025)</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3. Solution -->
+<section class="slide">
+  <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:90px;align-items:center;height:100%">
+    <div>
+      <p class="eyebrow">The solution</p>
+      <h2 class="display" style="font-size:66px">फ़ॉर्म नहीं, दो मिनट की बातचीत।</h2>
+      <div style="margin-top:30px;display:grid;gap:10px">
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-speak.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">01</span><div><p style="font-size:27px;font-weight:600">Name the visit</p><p class="quote">“Sunita ke bachche ka teesra visit.”</p></div></div>
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-breath.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">02</span><div><p style="font-size:27px;font-weight:600">Count breaths, eyes on the baby</p><p class="quote">“Saans gino.” A spoken 60-second timer.</p></div></div>
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-card.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">03</span><div><p style="font-size:27px;font-weight:600">Describe the visit in one go</p><p class="quote">“Taapmaan saintees point aath, doodh kam pee raha…”</p></div></div>
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-card.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">04</span><div><p style="font-size:27px;font-weight:600">Hear it back, fix one thing by voice</p><p class="quote">“Nahi, taapmaan 37.8.” Nothing confirmed until “haan”.</p></div></div>
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-alert.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">05</span><div><p style="font-size:27px;font-weight:600">Fixed rules flag danger signs, not the AI</p><p class="quote">“Bachche ko aaj hi PHC le jaayein.” One tap: ANM or 108.</p></div></div>
+        <div style="display:flex;gap:22px;align-items:center"><img src="assets/step-rupee.jpg" style="width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply" alt="" /><span class="num">06</span><div><p style="font-size:27px;font-weight:600">Saved on the phone. ₹250 tracked.</p><p class="quote">“7 mein se 3 visit poore. 4 aur, phir 250 rupaye ka claim ready.”</p></div></div>
+      </div>
+    </div>
+    <div class="phone" style="width:480px;justify-self:center"><img src="assets/readback-phone.jpg" alt="" /></div>
+  </div>
+  <div class="foot"><span>Pehle 42 Din</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4. Why voice -->
+<section class="slide" style="background:var(--lav)">
+  <p class="eyebrow">Why voice comes first</p>
+  <h2 class="display">Voice is the only input that fits inside the exam itself.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:70px">
+    <div class="card"><span class="num">01</span><h3>Hands are busy</h3><p>Holding the baby, reading a thermometer, counting breaths. Speaking is the only free channel.</p></div>
+    <div class="card"><span class="num">02</span><h3>Recorded in the moment</h3><p>Not reconstructed hours later. A danger sign is caught while she is still in the home.</p></div>
+    <div class="card"><span class="num">03</span><h3>Her own language</h3><p>Hindi, Urdu, Bengali, Marathi or English; numbers as words: “सैंतीस पॉइंट आठ”, “chausath”, “100.2 F”.</p></div>
+    <div class="card"><span class="num">04</span><h3>Literacy stops mattering</h3><p>No small fields on a cheap phone. Read-back means she can check what was heard without reading.</p></div>
+  </div>
+  <p class="lead" style="margin-top:60px;max-width:1500px">The model only listens and fills fields. Referral decisions are deterministic code from the national HBNC guidelines: breathing ≥ 60, temperature ≥ 37.5 °C or &lt; 35.5 °C, poor feeding, lethargy, convulsions, cord infection, jaundice, mother’s heavy bleeding or fever.</p>
+  <div class="foot"><span>Pehle 42 Din</span><span>4 / 10</span></div>
+</section>
+
+<!-- 4b. Languages -->
+<section class="slide">
+  <div style="display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center;height:100%">
+    <div>
+      <p class="eyebrow">Five languages · पाँच भाषाएँ</p>
+      <h2 class="display" style="font-size:70px">हर आशा, अपनी भाषा में।</h2>
+      <p class="lead" style="margin-top:22px">Prompts, read-back, questions, danger signs and the referral sentence in every language, with speech recognition in that language and cross-script name matching.</p>
+      <div style="margin-top:34px;display:grid;gap:14px">
+        <p class="quote" style="font-size:30px"><b style="font-family:Mukta;color:var(--navy)">हिंदी</b> &nbsp;“तापमान 37.8, साँस 64”</p>
+        <p class="quote" style="font-size:30px;direction:rtl;text-align:left"><b style="font-family:Mukta;color:var(--navy)">اردو</b> &nbsp;”درجۂ حرارت 37.8، سانس 64“</p>
+        <p class="quote" style="font-size:30px"><b style="font-family:Mukta;color:var(--navy)">বাংলা</b> &nbsp;“তাপমাত্রা 37.8, শ্বাস 64”</p>
+        <p class="quote" style="font-size:30px"><b style="font-family:Mukta;color:var(--navy)">मराठी</b> &nbsp;“तापमान 37.8, श्वास 64”</p>
+        <p class="quote" style="font-size:30px"><b style="font-family:Mukta;color:var(--navy)">English</b> &nbsp;“Temperature 37.8, breathing 64”</p>
+      </div>
+      <p class="lead" style="margin-top:28px;font-size:24px;color:var(--mute)">Next: Odia, Gujarati, Kannada, through Bhashini, the Government of India’s language platform.</p>
+    </div>
+    <img src="assets/hero-bn.jpg" style="width:100%;border-radius:22px;box-shadow:0 50px 100px -50px rgba(42,26,18,.55);border:1px solid var(--line)" alt="" />
+  </div>
+  <div class="foot"><span>Pehle 42 Din</span><span>5 / 10</span></div>
+</section>
+
+<!-- 5. Who it is for -->
+<section class="slide">
+  <p class="eyebrow">Who it is for</p>
+  <h2 class="display">One ASHA, one card, every day.</h2>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:26px;margin-top:66px">
+    <div class="card" style="background:var(--navy);border-color:var(--navy);color:#fff"><p class="eyebrow">Primary user</p><h3 style="font-size:38px;margin-top:14px">ASHA workers</h3><p style="color:rgba(255,255,255,.75)">About 10 lakh women, each serving ~1,000 people. Basic smartphone, often low literacy, weak 2G/3G, noisy homes. Paid per task, so a lost entry is lost income.</p></div>
+    <div class="card"><p class="eyebrow">Benefits</p><h3>Mothers and newborns</h3><p>Danger signs caught during the visit, in the weeks when most newborn deaths happen.</p></div>
+    <div class="card"><p class="eyebrow">Benefits</p><h3>ANM supervisors</h3><p>Complete, time-stamped cards and same-day referral alerts, not cards filled at month end.</p></div>
+    <div class="card"><p class="eyebrow">Benefits</p><h3>District health teams</h3><p>Which babies missed visits, while it still matters. Cleaner data without a new data-entry job.</p></div>
+  </div>
+  <div style="margin-top:56px;display:flex;gap:60px;align-items:center">
+    <p class="quote" style="font-size:34px;max-width:1300px">Example persona (sample data): Rekha, ASHA at Rampur sub-centre, Bahraich. About a dozen newborn visits a month, alongside pregnancy, immunisation and survey work.</p>
+  </div>
+  <div class="foot"><span>Pehle 42 Din</span><span>6 / 10</span></div>
+</section>
+
+<!-- 6. Working prototype -->
+<section class="slide" style="background:var(--paper2)">
+  <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center;height:100%">
+    <div>
+      <p class="eyebrow">Working prototype</p>
+      <h2 class="display">The AI listens. The rules decide.</h2>
+      <p class="lead" style="margin-top:34px">Speech in any of 5 languages → the 3D card opens and handwrites 7 fields → read back → corrected by voice → confirmed with “haan” → 4 danger signs found by fixed rules → full-screen referral with one-tap ANM and 108 calls → saved on the phone → ₹250 progress spoken.</p>
+      <p class="lead" style="margin-top:26px">Runs with no AI key on the browser’s Hindi speech and rules. With a key: OpenAI transcription, structured extraction and Hindi voice. Offline-first, IndexedDB, service worker.</p>
+    </div>
+    <img src="assets/referral-wide.jpg" style="width:100%;border-radius:22px;box-shadow:0 50px 100px -50px rgba(22,25,49,.6);border:1px solid var(--line)" alt="" />
+  </div>
+  <div class="foot"><span>docker compose up · opens on :3000 · no keys needed</span><span>7 / 10</span></div>
+</section>
+
+<!-- 7. Dependencies and risks -->
+<section class="slide">
+  <p class="eyebrow">What it depends on, and the risks</p>
+  <h2 class="display" style="font-size:66px">Built to fail safely.</h2>
+  <div class="grid2" style="margin-top:44px;gap:70px">
+    <table>
+      <tr><th>Depends on</th><th>If it is slow, costly or down</th></tr>
+      <tr><td>Speech to text: OpenAI today, Bhashini (Govt of India) planned</td><td>Browser speech in the chosen language, then quick-reply and tap options</td></tr>
+      <tr><td>Field extraction model</td><td>Rule-based extraction on the phone; her own digits always win</td></tr>
+      <tr><td>Spoken replies</td><td>Browser voices; on-screen text always shown</td></tr>
+      <tr><td>Network</td><td>Saves to the phone first; queue syncs later</td></tr>
+      <tr><td>State systems (RCH portal, state ASHA apps)</td><td>Card produced in the official format; integration only through an approved route</td></tr>
+    </table>
+    <table>
+      <tr><th>Risk</th><th>How we handle it</th></tr>
+      <tr><td><b>Main risk:</b> a misheard number hides a danger sign</td><td>Numbers read back twice; nothing confirmed until “haan”; rules, not AI, decide referral</td></tr>
+      <tr><td>Accents, dialects and five languages</td><td>Vocabulary hints; voice correction; tap fallback; translations to be reviewed by native speakers</td></tr>
+      <tr><td>Trust in AI for health</td><td>AI never diagnoses; every rule and threshold shown with its source</td></tr>
+      <tr><td>“Yet another app” fatigue</td><td>Replaces a register; produces the claim summary the ANM already checks</td></tr>
+      <tr><td>Privacy of mothers and babies</td><td>Names stay on the phone; audio processed and discarded</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Pehle 42 Din</span><span>8 / 10</span></div>
+</section>
+
+<!-- 8. Launch plan -->
+<section class="slide navy">
+  <p class="eyebrow">Launch plan</p>
+  <h2 class="display">One block first. Facilitators carry it.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px">
+    <div style="border-top:3px solid var(--peach);padding-top:26px"><p class="num" style="color:var(--peach)">NOW · 2 WEEKS</p><h3 style="font-size:32px;margin-top:12px">Field test</h3><p class="statl" style="font-size:22px;line-height:1.5">5 ASHAs in Bahraich try real visits while we watch. Tune vocabulary, dialect words and read-back pace.</p></div>
+    <div style="border-top:3px solid var(--peach);padding-top:26px"><p class="num" style="color:var(--peach)">MONTHS 1–3</p><h3 style="font-size:32px;margin-top:12px">One-block pilot</h3><p class="statl" style="font-size:22px;line-height:1.5">~150 ASHAs with an NGO or district NHM partner. Measure against a week-one baseline.</p></div>
+    <div style="border-top:3px solid var(--peach);padding-top:26px"><p class="num" style="color:var(--peach)">MONTHS 4–9</p><h3 style="font-size:32px;margin-top:12px">District</h3><p class="statl" style="font-size:22px;line-height:1.5">Approved route into state reporting. ANM view for referral follow-up and claim checks.</p></div>
+    <div style="border-top:3px solid var(--peach);padding-top:26px"><p class="num" style="color:var(--peach)">YEAR 2</p><h3 style="font-size:32px;margin-top:12px">More cards</h3><p class="statl" style="font-size:22px;line-height:1.5">Same voice pattern for pregnancy check-ups, child visits to 15 months, immunisation follow-up.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:64px;gap:80px">
+    <div>
+      <p class="eyebrow">Distribution</p>
+      <p class="lead" style="margin-top:14px">ASHA facilitators each support about 20 ASHAs through monthly meetings and WhatsApp groups. They are the first users and trainers. One facilitator reaches twenty ASHAs, each recording about a dozen visits a month.</p>
+    </div>
+    <div>
+      <p class="eyebrow">How we will know (pilot targets)</p>
+      <p class="lead" style="margin-top:14px">Cards complete on the day of the visit: over 90% · Danger sign to referral call: under 30 minutes · Spoken readings vs ANM re-check · ₹250 claims paid on time · Paperwork minutes per day.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pehle 42 Din</span><span>9 / 10</span></div>
+</section>
+
+<!-- 9. Close -->
+<section class="slide" style="padding:0">
+  <img src="assets/kit-flatlay.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,238,219,.96) 0%,rgba(248,238,219,.88) 48%,rgba(248,238,219,.1) 100%)"></div>
+  <div style="position:relative;padding:170px 140px;max-width:1150px">
+    <p class="eyebrow">Pehle 42 Din</p>
+    <h2 class="display" style="font-size:88px">एक विज़िट बोलिए।<br />कार्ड भरता देखिए।</h2><p class="display" style="font-size:40px;color:var(--navy);margin-top:14px">Speak one visit. Watch the card fill.</p>
+    <p class="lead" style="margin-top:36px">The first 42 days decide a lot. The woman who visits every newborn should spend them looking at the baby, not at a form.</p>
+    <p class="deva" style="font-size:44px;margin-top:40px;color:var(--saffron)">हर घर भेंट, बस बोलकर।</p>
+  </div>
+  <div class="foot"><span>Independent prototype for India Runs on Voice · all data is sample data</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>
