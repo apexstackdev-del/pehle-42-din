@@ -3,145 +3,162 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pehle 42 Din · Teleprompter (3 min)</title>
+<meta name="robots" content="noindex" />
+<title>Pehle 42 Din · Teleprompter</title>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#111326; --say:#ffffff; --do:#f2c14e; --app:#8fd3ff; --mute:#9aa0c3; --red:#ff7b6b; }
+  :root { --bg:#0f1124; --say:#ffffff; --do:#f2c14e; --app:#8fd3ff; --mute:#9aa0c3; --red:#ff7b6b; --green:#7cf0a4; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--say); font-family: Mukta, system-ui, sans-serif; }
-  header { position:sticky; top:0; z-index:5; background:#0b0d1d; padding:10px 22px; display:flex; gap:18px; align-items:center; border-bottom:1px solid #262a4d; font-size:15px; color:var(--mute); }
+  header { position:sticky; top:0; z-index:5; background:#090b1a; padding:10px 22px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; border-bottom:1px solid #262a4d; font-size:15px; color:var(--mute); }
   header b { color:#fff; }
-  header button { background:#2a2f5e; color:#fff; border:0; border-radius:999px; padding:6px 14px; font-size:15px; cursor:pointer; }
-  main { max-width: 980px; margin: 0 auto; padding: 30px 26px 60vh; }
-  .sec { margin: 0 0 56px; padding-top: 10px; border-top: 2px solid #262a4d; }
-  .time { font-size: 18px; color: var(--mute); letter-spacing: .08em; text-transform: uppercase; }
-  h2 { font-size: 34px; margin: 4px 0 18px; color: #fff; }
-  .page { display:inline-block; background:#24295a; color:#cfd5ff; border-radius:10px; padding:4px 12px; font-size:18px; margin-bottom:14px; }
-  .do { color: var(--do); font-size: 23px; font-weight: 600; margin: 14px 0; }
-  .do::before { content: "▶ DO: "; font-weight: 800; letter-spacing:.04em; }
-  .app { color: var(--app); font-size: 22px; margin: 10px 0; }
-  .app::before { content: "🔊 APP SAYS: "; font-weight: 800; }
-  .speak { font-size: 40px; font-weight: 800; line-height: 1.35; margin: 14px 0; padding: 14px 18px; background:#1d2147; border-left: 8px solid var(--red); border-radius: 10px; }
-  .speak small { display:block; font-size:16px; font-weight:600; color: var(--red); letter-spacing:.08em; margin-bottom:4px; }
-  .say { font-size: 38px; font-weight: 800; line-height: 1.38; margin: 14px 0; }
-  .say::before { content: "🎙 SAY: "; color: #7cf0a4; font-size: 22px; vertical-align: middle; }
-  .wait { color: var(--mute); font-size: 21px; font-style: italic; margin: 10px 0; }
+  header button { background:#2a2f5e; color:#fff; border:0; border-radius:999px; padding:7px 16px; font-size:15px; cursor:pointer; }
+  .legend span { margin-right:12px; }
+  main { max-width: 1000px; margin: 0 auto; padding: 26px 26px 70vh; }
+  .sec { margin: 0 0 64px; padding-top: 14px; border-top: 3px solid #2a2f5e; }
+  .time { font-size: 18px; color: var(--mute); letter-spacing: .1em; text-transform: uppercase; }
+  h2 { font-size: 34px; margin: 2px 0 14px; color: #fff; }
+  h2 em { font-style: normal; color: var(--do); }
+  .page { display:inline-block; background:#24295a; color:#dfe3ff; border-radius:10px; padding:5px 14px; font-size:19px; margin-bottom:10px; }
+  .do { color: var(--do); font-size: 24px; font-weight: 600; margin: 16px 0 8px; }
+  .do::before { content: "▶ DO  "; font-weight: 800; }
+  .app { color: var(--app); font-size: 23px; margin: 12px 0; }
+  .app::before { content: "🔊 APP SAYS  "; font-weight: 800; font-size: 18px; }
+  .speak { font-size: 44px; font-weight: 800; line-height: 1.35; margin: 12px 0 16px; padding: 14px 20px; background:#2a1620; border-left: 10px solid var(--red); border-radius: 12px; }
+  .speak small { display:block; font-size:16px; font-weight:700; color: var(--red); letter-spacing:.1em; margin-bottom:2px; }
+  .say { font-size: 42px; font-weight: 800; line-height: 1.32; margin: 6px 0 14px; }
+  .say small { display:block; font-size:16px; font-weight:700; color: var(--green); letter-spacing:.1em; }
+  .wait { color: var(--mute); font-size: 21px; font-style: italic; margin: 8px 0; }
   .wait::before { content: "⏳ "; }
-  .tip { color: var(--mute); font-size: 19px; margin-top: 10px; }
-  .check li { font-size: 22px; margin: 8px 0; }
+  .tip { color: var(--mute); font-size: 19px; margin-top: 12px; border-top:1px dashed #333a6b; padding-top:10px; }
+  .check li { font-size: 22px; margin: 9px 0; }
   .check b { color: var(--do); }
 </style>
 </head>
 <body>
 <header>
-  <b>Pehle 42 Din · 3-minute teleprompter</b>
-  <span>Space = auto-scroll on/off · ↑ ↓ = speed · keep under 2:50</span>
-  <button id="toggle">▶ Auto-scroll</button>
-  <span id="spd">speed 1</span>
+  <b>Pehle 42 Din · 2:50 story teleprompter</b>
+  <span class="legend"><span style="color:#7cf0a4">■ white = you narrate</span><span style="color:#ff7b6b">■ red box = speak INTO the app (Hindi)</span><span style="color:#f2c14e">■ yellow = click / do</span></span>
+  <button id="toggle">▶ Auto-scroll (Space)</button>
+  <span id="spd">speed 1 · ↑ ↓</span>
 </header>
 <main>
 
 <section class="sec">
-  <div class="time">Before you press record (5 min)</div>
-  <h2>Setup checklist</h2>
+  <div class="time">Before recording · 5 minutes</div>
+  <h2>Setup</h2>
   <ul class="check">
-    <li>Open <b>https://pehle-42-din.vercel.app</b> in Chrome, window about 1440 × 900, zoom 100%.</li>
-    <li>Do one test: tap the woven mic once and <b>allow the microphone</b>.</li>
-    <li>Open <b>/app</b> → press <b>नमूना डेटा रीसेट करें</b> (Reset sample data) → language <b>हिंदी</b> → go back to the home page.</li>
-    <li><b>Record the app's voice too:</b> use OBS, Loom or another recorder with <b>system audio ON</b> (QuickTime records your mic only). Or use laptop speakers at medium volume in a quiet room.</li>
-    <li>OpenAI budget cap is set. Phone on silent. Do Not Disturb on.</li>
-    <li>Red boxes = <b>speak into the app in Hindi</b>. Green "SAY" = your narration to the judges.</li>
+    <li>Recording Mac: Chrome → <b>pehle-42-din.vercel.app</b>, zoom 100%. Tap the woven mic once and <b>allow the microphone</b>.</li>
+    <li>Open <b>/app</b> → <b>नमूना डेटा रीसेट करें</b> → language <b>हिंदी</b>. Do one warm-up visit, then reset again.</li>
+    <li>OBS: <b>macOS Screen Capture</b> with <b>Capture Audio</b> ticked, plus <b>Mic/Aux</b> = MacBook mic. Wear <b>headphones</b>.</li>
+    <li>Start the recording on the <b>home page, scrolled to the dark blue “दोनों हाथ बच्चे पर” section</b> (the lantern painting).</li>
+    <li>Speak slowly. Pause one beat after each white line. Total target: <b>2:50</b>.</li>
   </ul>
 </section>
 
 <section class="sec">
-  <div class="time">0:00 – 0:20</div>
-  <h2>1 · Hook: speak into the hero</h2>
-  <div class="page">PAGE: Home · pehle-42-din.vercel.app</div>
-  <div class="do">हिंदी is selected. Click the round woven mic.</div>
+  <div class="time">0:00 – 0:20 · Act 1</div>
+  <h2>The night <em>(her story)</em></h2>
+  <div class="page">PAGE: Home → dark blue section, lantern painting on screen</div>
+  <div class="say"><small>SAY</small>It’s ten at night in a village in Bahraich.</div>
+  <div class="say">Rekha, an ASHA worker, is filling in today’s newborn visit cards.</div>
+  <div class="say">By lantern light. From memory.</div>
+  <div class="say">Was that baby breathing fifty-eight times a minute… or sixty-four?</div>
+  <div class="say">Sixty is the line for pneumonia. That one number decides if a newborn reaches a hospital.</div>
+</section>
+
+<section class="sec">
+  <div class="time">0:20 – 0:35 · Act 2</div>
+  <h2>The workaround, and the insight</h2>
+  <div class="page">PAGE: same section · scroll a little to the numbers</div>
+  <div class="say"><small>SAY</small>India has ten lakh ASHA workers. Every newborn gets six or seven home visits in forty-two days.</div>
+  <div class="say">Today it’s a paper diary, typed into registers later. And one missing entry holds back her two-hundred-fifty rupees.</div>
+  <div class="say">The insight is simple: during the check-up, both her hands are on the baby. Voice is the only input that fits inside the exam.</div>
+</section>
+
+<section class="sec">
+  <div class="time">0:35 – 0:55 · Act 3</div>
+  <h2>So we built this</h2>
+  <div class="page">PAGE: scroll back up to the top of the home page</div>
+  <div class="say"><small>SAY</small>So we built Pehle 42 Din. Not another ASHA register. The card for a newborn’s first forty-two days.</div>
+  <div class="do">Click the round woven mic (हिंदी is selected).</div>
   <div class="speak"><small>SPEAK INTO THE APP</small>तापमान सैंतीस पॉइंट आठ, साँस चौंसठ।</div>
-  <div class="wait">Wait about 6 seconds: the 3D card opens, the pen writes, and the red "रेफ़र" stamp lands.</div>
-  <div class="say">One sentence, in her own language, and the newborn's card writes itself. Fever and fast breathing: the rules flag danger.</div>
-  <div class="do">Click বাংলা, then click "মাইক ছাড়া দেখুন".</div>
-  <div class="say">Same visit in Bengali. It also works in Urdu, Marathi and English.</div>
+  <div class="wait">Wait ~6 seconds: the 3D card opens, the pen writes, the red “रेफ़र” stamp lands.</div>
+  <div class="say"><small>SAY</small>One sentence, and the card writes itself. The rules flag the danger.</div>
 </section>
 
 <section class="sec">
-  <div class="time">0:20 – 0:40</div>
-  <h2>2 · The problem</h2>
-  <div class="page">PAGE: Home · scroll to the dark blue section "दोनों हाथ बच्चे पर"</div>
-  <div class="do">Scroll slowly. Let the night-registers painting show.</div>
-  <div class="say">India has ten lakh ASHA workers. Every newborn gets six or seven home visits in the first forty-two days.</div>
-  <div class="say">But during the check-up both her hands are on the baby. So the card gets filled at night, from memory.</div>
-  <div class="say">A breathing count of fifty-eight instead of sixty-four hides pneumonia. And one missing entry costs her the two-hundred-fifty rupee incentive.</div>
-</section>
-
-<section class="sec">
-  <div class="time">0:40 – 1:55</div>
-  <h2>3 · A live visit in the app</h2>
-  <div class="page">PAGE: click "ऐप खोलें" (top right) → /app</div>
-  <div class="do">Point at the first rows: "सुनीता देवी का बच्चा · दिन 7 · 3वाँ विज़िट".</div>
-  <div class="say">This is her day. Let me do Sunita's visit, only by speaking.</div>
-  <div class="do">Tap the woven mic at the bottom.</div>
+  <div class="time">0:55 – 1:55 · Act 4</div>
+  <h2>A real visit, only by speaking</h2>
+  <div class="page">PAGE: click “ऐप खोलें” (top right)</div>
+  <div class="say"><small>SAY</small>Here is Rekha’s day. Let’s do Sunita’s baby.</div>
+  <div class="do">Tap the woven mic at the bottom of the phone.</div>
   <div class="app">किस बच्चे का विज़िट है?</div>
   <div class="speak"><small>SPEAK INTO THE APP</small>सुनीता के बच्चे का तीसरा विज़िट।</div>
-  <div class="app">सुनीता देवी, रामपुर। दिन 7 का तीसरा विज़िट। शुरू करें?</div>
+  <div class="app">… शुरू करें?</div>
   <div class="speak"><small>SPEAK INTO THE APP</small>हाँ।</div>
-  <div class="wait">The 3D card's cover flips open.</div>
+  <div class="wait">The card’s cover flips open.</div>
   <div class="app">अब विज़िट के बारे में बोलिए…</div>
-  <div class="speak"><small>SPEAK INTO THE APP · one breath, natural pace</small>तापमान सैंतीस पॉइंट दो है। साँस चौंसठ। बच्चा दूध ठीक से नहीं पी रहा, थोड़ा सुस्त है। नाल सूखी है। माँ को बुखार नहीं, खून ज़्यादा नहीं।</div>
-  <div class="wait">The pen writes each value. The app reads back numbers and danger signs one by one, then "बाकी: …" in one line.</div>
+  <div class="speak"><small>SPEAK INTO THE APP</small>साँस गिनो।</div>
+  <div class="wait">The 60-second timer starts ticking.</div>
+  <div class="say"><small>SAY · while it ticks</small>Her eyes stay on the baby’s chest. The app counts the minute.</div>
+  <div class="do">Tap “गिनती पूरी”.</div>
+  <div class="app">कितनी साँस गिनीं?</div>
+  <div class="speak"><small>SPEAK INTO THE APP</small>चौंसठ।</div>
+  <div class="app">अब बाकी विज़िट बोलिए…</div>
+  <div class="speak"><small>SPEAK INTO THE APP · one breath</small>तापमान सैंतीस पॉइंट दो है। बच्चा दूध ठीक से नहीं पी रहा, थोड़ा सुस्त है। नाल सूखी है। माँ को बुखार नहीं, खून ज़्यादा नहीं।</div>
+  <div class="wait">The pen writes. The app reads back numbers and danger signs, then “बाकी…” in one line.</div>
   <div class="app">सब सही है?</div>
   <div class="speak"><small>SPEAK INTO THE APP · the correction</small>नहीं, तापमान सैंतीस पॉइंट आठ।</div>
-  <div class="wait">Only the temperature is rewritten.</div>
   <div class="app">सब सही है?</div>
   <div class="speak"><small>SPEAK INTO THE APP</small>हाँ।</div>
-  <div class="wait">Green ticks, the red "रेफ़र" stamp, and the red screen "आज ही पीएचसी ले जाएँ".</div>
-  <div class="say">The AI only listened and filled the card. The danger decision came from fixed rules in the national newborn-care guidelines: sixty breaths, thirty-seven point five degrees.</div>
-  <div class="do">Move the mouse over "एएनएम को कॉल", "108 बुलाएँ" and the green "ANM को WhatsApp करें".</div>
-  <div class="say">One tap calls the ANM or 108, or sends her this referral on WhatsApp, with the rule it came from.</div>
-  <div class="tip">If the room is noisy or the mic fails: press "▶ Play demo visit" on the right and say "Here the replies are simulated; everything else runs for real."</div>
+  <div class="wait">Green ticks, the “रेफ़र” stamp, the red screen “आज ही पीएचसी ले जाएँ”.</div>
+  <div class="say"><small>SAY</small>The AI only listened. The danger decision came from fixed national rules: sixty breaths, thirty-seven point five degrees.</div>
+  <div class="do">Move the mouse over the green “ANM को WhatsApp करें” button.</div>
+  <div class="say">One tap calls the ANM, or sends her this referral on WhatsApp, with the rule it came from.</div>
+  <div class="tip">If the mic fails or the room is noisy: press “▶ Play demo visit” on the right and say: “Here her replies are simulated; everything else runs for real.”</div>
 </section>
 
 <section class="sec">
-  <div class="time">1:55 – 2:15</div>
-  <h2>4 · Behind the screen, and Urdu</h2>
-  <div class="page">PAGE: /app · right-hand panel "Behind the screen"</div>
-  <div class="do">Point at the log on the right.</div>
-  <div class="say">Every step is logged: what was heard, which engine, what the rules found, and what was saved on the phone. It works offline, and even without an AI key.</div>
-  <div class="do">Change the language dropdown (top of the phone) to اردو, then press "▶ Play demo visit". Let it run about 5 seconds.</div>
-  <div class="say">And the full visit runs in Urdu too.</div>
+  <div class="time">1:55 – 2:15 · Act 5</div>
+  <h2>Her language, any network</h2>
+  <div class="page">PAGE: /app · language dropdown at the top of the phone</div>
+  <div class="do">Choose اردو, then press “▶ Play demo visit” (right side). Let it run ~5 seconds.</div>
+  <div class="say"><small>SAY</small>It speaks her language. Urdu, Bengali, Marathi, Hindi or English.</div>
+  <div class="say">It works offline, and even without an AI key.</div>
 </section>
 
 <section class="sec">
-  <div class="time">2:15 – 2:30</div>
-  <h2>5 · Her ₹250</h2>
-  <div class="page">PAGE: /app · bottom tab "₹250"</div>
-  <div class="do">Click the ₹250 tab, then the summary button (🔊).</div>
-  <div class="say">Every newborn's visits and the claims that are ready, so her incentive is never lost to paperwork.</div>
+  <div class="time">2:15 – 2:30 · Act 6</div>
+  <h2>Her ₹250</h2>
+  <div class="page">PAGE: /app · bottom tab “₹250”</div>
+  <div class="do">Click the ₹250 tab, then the 🔊 summary button.</div>
+  <div class="say"><small>SAY</small>And her pay. Every visit counted. Missed visits flagged before the claim is lost.</div>
 </section>
 
 <section class="sec">
-  <div class="time">2:30 – 2:45</div>
-  <h2>6 · Close</h2>
-  <div class="page">PAGE: Home · scroll to the bottom "एक विज़िट बोलिए। कार्ड भरता देखिए।"</div>
-  <div class="say">Pehle 42 Din. For the woman who visits every newborn, so she can look at the baby, not at a form.</div>
-  <div class="say">हर घर भेंट, बस बोलकर।</div>
-  <div class="do">Stop recording. Upload to YouTube as UNLISTED (not private). Check it is under 3:00.</div>
+  <div class="time">2:30 – 2:50 · Act 7</div>
+  <h2>How it spreads, and the close</h2>
+  <div class="page">PAGE: Home → scroll to the bottom “एक विज़िट बोलिए। कार्ड भरता देखिए।”</div>
+  <div class="say"><small>SAY</small>ASHA facilitators each train twenty ASHAs. One block first, then a district.</div>
+  <div class="say">Ten lakh ASHAs. About a crore newborn visit cards every month.</div>
+  <div class="say">So the woman who visits every newborn can look at the baby, not at a form.</div>
+  <div class="say">Pehle 42 Din. हर घर भेंट, बस बोलकर।</div>
+  <div class="do">Stop recording. Check length is under 3:00. Upload to YouTube as UNLISTED.</div>
 </section>
 
 </main>
 <script>
   let on = false, speed = 1, last = 0;
   const btn = document.getElementById('toggle'), spd = document.getElementById('spd');
-  function step(t){ if(on){ const dt = last ? (t-last)/1000 : 0; window.scrollBy(0, dt*22*speed); } last = t; requestAnimationFrame(step); }
+  function step(t){ if(on){ const dt = last ? (t-last)/1000 : 0; window.scrollBy(0, dt*24*speed); } last = t; requestAnimationFrame(step); }
   requestAnimationFrame(step);
-  function toggle(){ on = !on; btn.textContent = on ? '⏸ Pause' : '▶ Auto-scroll'; }
+  function toggle(){ on = !on; btn.textContent = on ? '⏸ Pause (Space)' : '▶ Auto-scroll (Space)'; }
   btn.onclick = toggle;
   addEventListener('keydown', e => {
     if (e.code === 'Space') { e.preventDefault(); toggle(); }
-    if (e.key === 'ArrowUp') { speed = Math.min(4, speed + 0.25); spd.textContent = 'speed ' + speed; }
-    if (e.key === 'ArrowDown') { speed = Math.max(0.25, speed - 0.25); spd.textContent = 'speed ' + speed; }
+    if (e.key === 'ArrowUp') { speed = Math.min(4, speed + 0.25); spd.textContent = 'speed ' + speed + ' · ↑ ↓'; }
+    if (e.key === 'ArrowDown') { speed = Math.max(0.25, speed - 0.25); spd.textContent = 'speed ' + speed + ' · ↑ ↓'; }
   });
 </script>
 </body>

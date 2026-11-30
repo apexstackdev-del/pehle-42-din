@@ -77,6 +77,34 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Why it's different */}
+        <section aria-labelledby="diff-h" className="border-y border-line bg-paper-2">
+          <div className="mx-auto max-w-[1200px] px-5 py-12 md:py-14">
+            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+              <div>
+                <p className="hand text-[21px] text-saffron-2">क्या अलग है · why it’s different</p>
+                <h2 id="diff-h" className="display mt-1 text-[34px] text-ink md:text-[44px]">एक और रजिस्टर नहीं।</h2>
+                <p className="display mt-1 text-[20px] text-navy md:text-[24px]">Not another ASHA register. The card for a newborn’s first 42 days.</p>
+              </div>
+            </div>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {[
+                { k: "एक कार्ड", t: "One card, one window", b: "Built only for the newborn home visit card, the visits that decide whether a sick baby reaches care." },
+                { k: "साँस गिनो", t: "Hands-free breath timer", b: "A spoken 60-second count while her eyes stay on the baby’s chest. She just says the number." },
+                { k: "₹250", t: "Her pay, tracked", b: "Every visit counts toward her ₹250 per newborn. Missed visits are flagged before the claim is lost." },
+                { k: "3D · 5 भाषाएँ", t: "The card writes itself", b: "Handwritten as she speaks, in Hindi, Urdu, Bengali, Marathi or English." },
+                { k: "नियम, AI नहीं", t: "Rules, not AI", b: "Danger signs come from fixed national HBNC rules. The WhatsApp referral to the ANM cites the rule." },
+              ].map((x) => (
+                <li key={x.t} className="rounded-[20px] border border-line bg-card p-5">
+                  <p className="display text-[22px] text-saffron">{x.k}</p>
+                  <p className="mt-1 text-[16px] font-semibold text-ink">{x.t}</p>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{x.b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Problem */}
         <section id="samasya" className="bg-navy text-white">
           <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-20 md:grid-cols-[1fr_1fr] md:py-24">
