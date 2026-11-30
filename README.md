@@ -2,7 +2,7 @@
 
 **Every newborn home visit, recorded by speaking.** *Har ghar bhent, bas bolkar.*
 
-**[Pitch deck (PDF)](docs/deck/Pehle-42-Din-Pitch-Deck.pdf)** · **[Demo video script](docs/video/SCRIPT.md)**
+**▶ Live demo: [pehle-42-din.vercel.app](https://pehle-42-din.vercel.app)** · [Open the ASHA app](https://pehle-42-din.vercel.app/app) · [Pitch deck (PDF)](docs/deck/Pehle-42-Din-Pitch-Deck.pdf) · [Demo video script](docs/video/SCRIPT.md)
 
 A voice-first prototype for ASHA workers in **five languages (हिंदी, اردو, বাংলা, मराठी, English)**, built for the **Healthcare access** theme of the India Runs on Voice hackathon (Scaler × Wispr Flow), 29–30 November 2026.
 
@@ -34,7 +34,7 @@ On desktop, a **Behind the screen** panel shows each step live: what was heard a
 
 ## A two-minute walkthrough for judges
 
-1. Open **http://localhost:3000** and select **Try a visit by voice**, or go straight to `/app`.
+1. Open **https://pehle-42-din.vercel.app** (or http://localhost:3000 after `docker compose up`). Pick a language, tap the woven mic and speak, or go straight to `/app`.
 2. Select **Play demo visit**. The ASHA's replies are simulated text; everything else runs for real: extraction, read-back, the voice correction (37.2 → 37.8), confirmation, the danger-sign rules, saving and the claim count.
 3. To try your own voice, open `/app` in Chrome, tap the mic, allow the microphone and say: **"Pooja ke bachche ka visit"**, then **"haan"**, then describe a visit. Or type the same sentences in the box.
 4. Open the **₹250** tab and select **Hear summary**.
@@ -65,7 +65,7 @@ docker compose up --build
 
 Planned provider for production: **Bhashini**, the Government of India's language platform, for speech in more Indian languages. The voice layer sits behind one hook and three API routes, so the provider can change without touching the visit flow.
 
-`/api/status` checks the key with one tiny call (cached for 10 minutes). If the key is missing, has no credit or the API is down, the app switches to browser speech on its own.
+`/api/status` checks the key with one tiny call (cached for 10 minutes). On the public demo, each visitor has a per-route call limit; past it, the app quietly switches to browser speech. If the key is missing, has no credit or the API is down, the app switches to browser speech on its own.
 
 Local development:
 

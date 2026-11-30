@@ -1,11 +1,14 @@
 import { hasKey, transcribe } from "@/lib/ai";
 
+import { limited } from "@/lib/ratelimit";
+
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 6 * 1024 * 1024;
 
 export async function POST(req: Request) {
   if (!hasKey()) return Response.json({ error: "key_not_set" }, { status: 503 });
+  if (limited(req, "stt", 60)) return Response.json({ error: "rate_limited" }, { status: 429 });
   try {
     const form = await req.formData();
     const file = form.get("audio");

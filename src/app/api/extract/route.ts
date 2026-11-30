@@ -1,6 +1,8 @@
 import { extractWithModel, hasKey } from "@/lib/ai";
 import { extractRules, mergeCards, sanitizeCard } from "@/lib/extract";
 
+import { limited } from "@/lib/ratelimit";
+
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
@@ -13,7 +15,7 @@ export async function POST(req: Request) {
   }
   // Rules first: the ASHA's own digits always win over the model.
   const rules = extractRules(text);
-  if (!hasKey()) return Response.json({ card: rules, source: "rules" });
+  if (!hasKey() || limited(req, "extract", 80)) return Response.json({ card: rules, source: "rules" });
   try {
     const model = sanitizeCard(await extractWithModel(text));
     return Response.json({ card: mergeCards(rules, model), source: "model+rules" });
