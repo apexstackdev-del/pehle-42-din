@@ -1,5 +1,7 @@
 # Demo video script · 2 min 50 s
 
+> **For recording, use [TELEPROMPTER.html](TELEPROMPTER.html):** large bold lines, page by page, with auto-scroll. Open it in a second browser window or on a phone or tablet.
+
 Upload to YouTube as **Public** or **Unlisted**. 3 minutes maximum.
 
 **Setup before recording (5 minutes)**
