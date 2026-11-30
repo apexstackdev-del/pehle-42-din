@@ -40,7 +40,12 @@ export default function AshaApp() {
   const langRef = useRef<Lang>("hi");
   const L = () => langRef.current;
   const [bigText, setBigText] = useState(false);
-  const [tab, setTab] = useState<Tab>(() => (params.get("demo") === "1" ? "visit" : "today"));
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = params.get("tab");
+    if (t === "claims" || t === "250") return "claims";
+    if (t === "visit" || params.get("demo") === "1") return "visit";
+    return "today";
+  });
   const [newborns, setNewborns] = useState<Newborn[]>([]);
   const [online, setOnline] = useState(true);
   const [forceOffline, setForceOffline] = useState(false);
@@ -861,7 +866,7 @@ export default function AshaApp() {
           </div>
 
           {/* Tabs */}
-          <nav className="fixed inset-x-0 bottom-0 z-20 grid h-[60px] grid-cols-3 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:absolute">
+          <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[60px] grid-cols-3 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:absolute">
             {(["today", "visit", "claims"] as Tab[]).map((k) => (
               <button key={k} onClick={() => setTab(k)} className={`relative text-[13px] font-medium ${tab === k ? "text-ink" : "text-mute"}`} aria-current={tab === k}>
                 {tab === k && <span className="absolute inset-x-8 top-0 h-[3px] rounded-b bg-saffron" />}

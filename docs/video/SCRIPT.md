@@ -1,6 +1,6 @@
 # Demo video script · 2 min 50 s
 
-**Read from the teleprompter:** https://pehle-42-din.vercel.app/video-script.html (same file: [TELEPROMPTER.html](TELEPROMPTER.html)).
+**Read from the teleprompter:** https://p42-teleprompter.vercel.app (same file: [TELEPROMPTER.html](TELEPROMPTER.html)).
 Large type, page by page. Space starts auto-scroll; ↑ and ↓ change the speed.
 
 The video follows the story arc from the masterclass:
